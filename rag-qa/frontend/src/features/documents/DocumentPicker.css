@@ -1,0 +1,84 @@
+.doc-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.doc-picker__loading,
+.doc-picker__empty {
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.doc-picker__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  /* The dialog must stay a dialog: a 60-document library scrolls inside this
+     list rather than pushing the action buttons off the screen. */
+  max-height: 42vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.doc-picker__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.doc-picker__row:hover { background: var(--surface-2); }
+
+.doc-picker__row.is-checked {
+  background: var(--info-soft);
+  border-color: var(--info-border);
+}
+
+.doc-picker__row.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.doc-picker__row input[type='checkbox'] {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--info);
+  cursor: inherit;
+}
+
+.doc-picker__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.doc-picker__name {
+  font-size: var(--text-sm);
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-picker__meta {
+  font-size: var(--text-xs);
+  color: var(--muted-dim);
+}
+
+.doc-picker__count {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  text-align: center;
+}

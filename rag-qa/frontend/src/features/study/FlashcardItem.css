@@ -1,0 +1,27 @@
+.flashcard {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  transition: border-color var(--transition);
+}
+.flashcard:hover { border-color: var(--accent); }
+
+.flashcard__front { font-size: var(--text-base); font-weight: 550; }
+
+.flashcard__hint { font-size: var(--text-xs); color: var(--muted-dim); margin-top: var(--space-2); }
+
+.flashcard__back {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.flashcard__citations { display: flex; gap: var(--space-1); margin-top: var(--space-2); flex-wrap: wrap; }

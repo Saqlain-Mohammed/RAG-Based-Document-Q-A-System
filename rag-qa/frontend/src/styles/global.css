@@ -1,0 +1,224 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Inter's optical sizing and tighter tracking at UI sizes. */
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+a {
+  color: var(--info);
+}
+
+/* One focus treatment app-wide. `:focus-visible` keeps it off mouse clicks
+   while guaranteeing keyboard users always see it. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* ── Reading measure ──────────────────────────────────────────────────────
+   Caps line length at roughly 45-75 characters. Full-width answer text on a
+   wide monitor is genuinely hard to read; this centres it instead. */
+.measure {
+  width: 100%;
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+.measure--wide {
+  max-width: var(--measure-wide);
+}
+
+/* First tab stop, so keyboard users can bypass the sidebar. */
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 999;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius-sm);
+  transition: top var(--transition);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Thin, low-contrast scrollbars so the chrome does not compete with content. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-dim);
+}
+
+/* ── Rendered Markdown ────────────────────────────────────────────────────
+   Scoped to `.markdown` so model output cannot restyle application chrome. */
+
+.markdown > *:first-child { margin-top: 0; }
+.markdown > *:last-child { margin-bottom: 0; }
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+  margin: var(--space-5) 0 var(--space-2);
+  color: var(--text-strong);
+}
+
+.markdown h1 { font-size: var(--text-lg); }
+
+.markdown p { margin: var(--space-3) 0; }
+
+.markdown ul,
+.markdown ol {
+  margin: var(--space-3) 0 var(--space-3) var(--space-5);
+}
+
+.markdown li { margin: var(--space-1) 0; }
+.markdown li::marker { color: var(--muted-dim); }
+
+.markdown strong {
+  font-weight: 600;
+  color: var(--text-strong);
+}
+
+.markdown code {
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+
+.markdown pre {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  overflow-x: auto;
+  margin: var(--space-4) 0;
+}
+
+.markdown pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown blockquote {
+  border-left: 2px solid var(--border-strong);
+  padding-left: var(--space-4);
+  color: var(--muted);
+  margin: var(--space-4) 0;
+}
+
+/* Wide tables scroll inside their own container rather than forcing the page
+   to scroll sideways. */
+.markdown table {
+  border-collapse: collapse;
+  margin: var(--space-4) 0;
+  width: 100%;
+  font-size: var(--text-sm);
+  display: block;
+  overflow-x: auto;
+}
+
+.markdown th,
+.markdown td {
+  border: 1px solid var(--border);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown th {
+  background: var(--surface);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.markdown hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: var(--space-5) 0;
+}
+
+.markdown img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+/* Tabular figures stop numeric columns from shifting as digits change. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

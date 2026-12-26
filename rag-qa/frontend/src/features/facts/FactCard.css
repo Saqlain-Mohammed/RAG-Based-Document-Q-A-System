@@ -1,0 +1,38 @@
+.fact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.fact-card__label { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); margin-bottom: var(--space-1); }
+
+.fact-card__value { font-size: var(--text-sm); line-height: var(--leading-normal); white-space: pre-wrap; word-break: break-word; }
+.fact-card__value--empty { color: var(--muted); font-style: italic; }
+
+/* The value doubles as the link to its source page. Underlined on hover only,
+   so a grid of fields reads as text rather than as a page of links. */
+.fact-card__value--linked {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast);
+}
+.fact-card__value--linked:hover { color: var(--info); text-decoration: underline; }
+
+.fact-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
+
+.fact-card__edited { margin-right: auto; font-size: var(--text-xs); color: var(--muted-dim); }
+
+.fact-card__edit { margin-top: var(--space-2); display: flex; flex-direction: column; gap: var(--space-2); }
+.fact-card__edit-actions { display: flex; justify-content: flex-end; gap: var(--space-2); }

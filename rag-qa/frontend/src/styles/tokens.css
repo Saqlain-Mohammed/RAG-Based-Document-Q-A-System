@@ -1,0 +1,205 @@
+/**
+ * Design tokens.
+ *
+ * Every colour, space, radius and duration in the app resolves to a token here.
+ * Component CSS never hardcodes a hex value, which is what makes the light/dark
+ * switch below a single source of truth rather than a per-component concern.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Surfaces ───────────────────────────────────────────────────────────
+     Four levels only. More than that and "which grey is this?" becomes a
+     decision at every component. */
+  --bg: #212121;          /* app canvas */
+  --surface: #2a2a2a;     /* raised: cards, composer */
+  --surface-2: #303030;   /* hover / pressed */
+  --surface-3: #3a3a3a;   /* active selection */
+  --rail: #181818;        /* sidebar — recedes behind the canvas */
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* ── Text ──────────────────────────────────────────────────────────────
+     Three weights of emphasis. `--muted` holds 4.5:1 on `--bg`, so secondary
+     text is still readable rather than decorative. */
+  --text: #ececec;
+  --text-strong: #ffffff;
+  --muted: #a8a8a8;
+  --muted-dim: #7d7d7d;
+
+  --accent: #ffffff;
+  --accent-hover: #e8e8e8;
+  --on-accent: #171717;
+
+  /* Informational accent — citations, links, active nav. */
+  --info: #7aa2f7;
+  --info-soft: rgba(122, 162, 247, 0.14);
+  --info-border: rgba(122, 162, 247, 0.32);
+
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.13);
+  --success-border: rgba(74, 222, 128, 0.32);
+
+  --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.13);
+  --warning-border: rgba(251, 191, 36, 0.32);
+
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.13);
+  --danger-border: rgba(248, 113, 113, 0.32);
+
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  /* ── Spacing (4px base) ── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* ── Typography ────────────────────────────────────────────────────────
+     Base is 15px, not the 13.5px this app used before. Reading answers and
+     document excerpts is the core task; 13.5px made that work harder than it
+     needed to be. */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12px — metadata, never body */
+  --text-sm: 0.8125rem;   /* 13px — dense UI labels */
+  --text-base: 0.9375rem; /* 15px — body, answers, excerpts */
+  --text-md: 1rem;        /* 16px — composer, emphasis */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.75rem;     /* 28px */
+
+  --leading-tight: 1.3;
+  --leading-normal: 1.65;
+
+  /* ── Radii ─────────────────────────────────────────────────────────────
+     Generous. Small radii read as "system utility"; larger ones read as the
+     conversational surface this app actually is. */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+
+  /* ── Motion ────────────────────────────────────────────────────────────
+     150-250ms per Material guidance; exits are shorter than entrances so
+     dismissal feels responsive rather than sluggish. */
+  --transition-fast: 120ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ── Layout ────────────────────────────────────────────────────────────
+     `--measure` caps the conversation column. Full-width answer text on a
+     1440px monitor is unreadable — 45-75 characters is the target. */
+  --sidebar-width: 286px;
+  --header-height: 52px;
+  --measure: 46rem;
+  --measure-wide: 60rem;
+
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--info);
+}
+
+/* Light theme */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --surface: #f7f7f8;
+  --surface-2: #ececec;
+  --surface-3: #e0e0e0;
+  --rail: #f9f9f9;
+
+  --border: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.18);
+
+  --text: #1f1f1f;
+  --text-strong: #000000;
+  --muted: #5f5f5f;
+  --muted-dim: #8a8a8a;
+
+  --accent: #1f1f1f;
+  --accent-hover: #000000;
+  --on-accent: #ffffff;
+
+  --info: #2563eb;
+  --info-soft: rgba(37, 99, 235, 0.09);
+  --info-border: rgba(37, 99, 235, 0.28);
+
+  --success: #15803d;
+  --success-soft: rgba(21, 128, 61, 0.09);
+  --success-border: rgba(21, 128, 61, 0.28);
+
+  --warning: #b45309;
+  --warning-soft: rgba(180, 83, 9, 0.09);
+  --warning-border: rgba(180, 83, 9, 0.28);
+
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --danger-border: rgba(220, 38, 38, 0.28);
+
+  --scrim: rgba(0, 0, 0, 0.4);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.09);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.15);
+}
+
+/* Honour the OS preference until the user picks a theme explicitly, at which
+   point `data-theme` on <html> takes over. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    --bg: #ffffff;
+    --surface: #f7f7f8;
+    --surface-2: #ececec;
+    --surface-3: #e0e0e0;
+    --rail: #f9f9f9;
+    --border: rgba(0, 0, 0, 0.1);
+    --border-strong: rgba(0, 0, 0, 0.18);
+    --text: #1f1f1f;
+    --text-strong: #000000;
+    --muted: #5f5f5f;
+    --muted-dim: #8a8a8a;
+    --accent: #1f1f1f;
+    --accent-hover: #000000;
+    --on-accent: #ffffff;
+    --info: #2563eb;
+    --info-soft: rgba(37, 99, 235, 0.09);
+    --info-border: rgba(37, 99, 235, 0.28);
+    --success: #15803d;
+    --success-soft: rgba(21, 128, 61, 0.09);
+    --success-border: rgba(21, 128, 61, 0.28);
+    --warning: #b45309;
+    --warning-soft: rgba(180, 83, 9, 0.09);
+    --warning-border: rgba(180, 83, 9, 0.28);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.09);
+    --danger-border: rgba(220, 38, 38, 0.28);
+    --scrim: rgba(0, 0, 0, 0.4);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.09);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.15);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition: 0ms;
+    --transition-slow: 0ms;
+  }
+}

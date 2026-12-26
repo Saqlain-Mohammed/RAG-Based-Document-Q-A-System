@@ -1,0 +1,75 @@
+.sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--rail);
+  border-right: 1px solid var(--border);
+}
+
+.sidebar__top {
+  padding: var(--space-3);
+  flex-shrink: 0;
+}
+
+/* ── Documents / Chats switch ── */
+.sidebar__tabs {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0 var(--space-3);
+  padding: 3px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  flex-shrink: 0;
+}
+
+.sidebar__tab {
+  flex: 1;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.sidebar__tab:hover { color: var(--text); }
+
+.sidebar__tab.is-active {
+  background: var(--surface-3);
+  color: var(--text-strong);
+}
+
+.sidebar__pane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-3);
+}
+.sidebar__pane[hidden] { display: none; }
+
+/* ── Mobile: overlay drawer ──────────────────────────────────────────────
+   Below 900px the sidebar slides over the canvas instead of disappearing —
+   without it there would be no way to select a document on a phone. */
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(86vw, 300px);
+    z-index: 40;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform var(--transition-slow);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.is-open { transform: translateX(0); visibility: visible; }
+}
+.sidebar__top { display: flex; align-items: center; gap: var(--space-2); }
+.sidebar__top .btn--primary { min-height: 44px; font-size: var(--text-base); }
+@media (min-width: 901px) { .sidebar__top .sidebar__close { display: none; } }

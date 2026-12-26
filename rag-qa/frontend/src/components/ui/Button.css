@@ -1,0 +1,52 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition), opacity var(--transition);
+}
+
+/* Minimum heights meet the 44px touch guidance via padding + line-height at
+   `md`; `sm` is reserved for toolbar controls on pointer devices. */
+.btn--md { padding: var(--space-2) var(--space-4); font-size: var(--text-sm); min-height: 44px; }
+.btn--sm { padding: var(--space-1) var(--space-3); font-size: var(--text-xs); min-height: 34px; }
+
+.btn--full { width: 100%; }
+
+.btn:disabled { opacity: 0.45; }
+
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+.btn--secondary { background: var(--surface); border-color: var(--border); color: var(--text); }
+.btn--secondary:hover:not(:disabled) { background: var(--surface-2); border-color: var(--border-strong); }
+
+.btn--ghost { background: transparent; color: var(--muted); }
+.btn--ghost:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+
+.btn--danger { background: var(--danger); color: #fff; }
+.btn--danger:hover:not(:disabled) { filter: brightness(1.08); }
+
+.btn--icon {
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+.btn--icon:hover:not(:disabled) { color: var(--text); background: var(--surface-2); }
+.btn--icon.is-danger:hover:not(:disabled) { color: var(--danger); background: var(--danger-soft); }
+
+/* Icon-only buttons must not reserve space for an empty label. */
+.btn--icon > span:empty { display: none; }
+@media (pointer: coarse), (max-width: 640px) {
+  .btn--sm { min-height: 44px; }
+  .btn--icon { width: 44px; height: 44px; }
+}

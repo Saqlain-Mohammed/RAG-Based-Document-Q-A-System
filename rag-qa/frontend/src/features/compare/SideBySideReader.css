@@ -1,0 +1,22 @@
+.sbs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: var(--space-3);
+}
+
+.sbs__pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@media (max-width: 900px) {
+  /* Two half-width PDFs on a phone are unreadable; stack and let the page
+     scroll instead, with each viewer tall enough to be worth reading. */
+  .sbs { flex-direction: column; overflow-y: auto; }
+  .sbs__pane { min-height: 70vh; }
+}

@@ -1,0 +1,63 @@
+/* ── Turns ───────────────────────────────────────────────────────────────
+   The user's question is a bubble; the assistant's answer is not. Wrapping a
+   long cited answer in a bordered card makes it read as a UI element rather
+   than as prose — ChatGPT and Claude both leave assistant text unwrapped for
+   the same reason. */
+
+.turn { margin-bottom: var(--space-8); }
+
+.turn--user {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.turn__user-bubble {
+  background: var(--surface-2);
+  color: var(--text);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-sm);
+  max-width: 80%;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: var(--text-base);
+}
+
+.turn__answer {
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text);
+}
+
+.turn__answer.is-interrupted { opacity: 0.9; }
+
+.turn__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
+  color: var(--danger);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.turn__error-icon { flex-shrink: 0; margin-top: 2px; }
+
+/* ── Footer: interrupted notice, provenance, sources, heatmap ── */
+.turn__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.turn__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--warning);
+}

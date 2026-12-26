@@ -1,0 +1,80 @@
+.sources { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.sources__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: flex-start;
+  font-size: var(--text-xs);
+  color: var(--muted);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.sources__toggle:hover { color: var(--text); border-color: var(--border-strong); }
+
+.sources__chevron { transition: transform var(--transition); }
+.sources__toggle[aria-expanded='true'] .sources__chevron { transform: rotate(180deg); }
+
+.sources__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.source {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.source__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  font-size: var(--text-xs);
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.source__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  background: var(--info-soft);
+  color: var(--info);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.source__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 18ch;
+}
+
+.source__score { color: var(--muted-dim); margin-left: auto; }
+
+.source__text {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: var(--leading-normal);
+  max-height: 8.5em;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.sources__row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
+.sources__model { font-size: var(--text-xs); color: var(--muted); overflow-wrap: anywhere; }
+.sources__list { max-height: min(44vh, 24rem); overflow-y: auto; padding: 3px; }
+@media (pointer: coarse) { .sources__toggle { min-height: 44px; } }

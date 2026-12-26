@@ -1,0 +1,6 @@
+.duplicate__detail { font-size: var(--text-sm); color: var(--muted); }
+.duplicate__detail strong { color: var(--text); }
+
+.duplicate__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin: var(--space-2) 0; }
+
+.duplicate__note { font-size: var(--text-xs); color: var(--muted-dim); }

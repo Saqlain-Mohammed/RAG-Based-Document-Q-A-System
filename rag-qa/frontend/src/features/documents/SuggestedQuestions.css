@@ -1,0 +1,66 @@
+.suggestions__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.suggestions__toggle:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.suggestions__chevron {
+  transition: transform var(--transition-fast);
+}
+.suggestions__chevron.is-open { transform: rotate(180deg); }
+
+.suggestions__panel {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.suggestions__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.suggestions__label { font-size: var(--text-xs); color: var(--muted); }
+
+.suggestions__empty { font-size: var(--text-xs); color: var(--muted-dim); text-align: center; }
+
+.suggestions__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  justify-content: center;
+  /* A tall chip grid was the original complaint (too much space, PDF squeezed
+     out) — capping height and letting it scroll keeps this compact even when
+     a document has many suggestions. */
+  max-height: 96px;
+  overflow-y: auto;
+}
+
+.suggestion-chip {
+  min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-pill);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  text-align: left;
+  transition: border-color var(--transition), background var(--transition);
+}
+.suggestion-chip:hover { border-color: var(--accent); background: var(--info-soft); }

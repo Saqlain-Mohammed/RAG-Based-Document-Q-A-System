@@ -1,0 +1,42 @@
+.field { display: flex; flex-direction: column; gap: var(--space-1); width: 100%; }
+
+.field__label {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.control {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: var(--text-sm);
+  transition: border-color var(--transition);
+}
+
+.control::placeholder { color: var(--muted-dim); }
+
+.control:hover:not(:disabled) { border-color: var(--border-strong); }
+
+.control:focus-visible { border-color: var(--accent); }
+
+.control:disabled { opacity: 0.55; }
+
+.control--textarea { resize: vertical; min-height: 72px; line-height: var(--leading-normal); }
+
+.control--select { cursor: pointer; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 15px) center, calc(100% - 10px) center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: var(--space-8);
+}
+
+.field--error .control { border-color: var(--danger-border); }
+
+.field__hint { font-size: var(--text-xs); color: var(--muted-dim); }
+.field__error { font-size: var(--text-xs); color: var(--danger); }

@@ -1,0 +1,22 @@
+.chat-page {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.chat-page__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The composer floats over the end of the scroll area rather than sitting in a
+   hard-bordered footer — a full-width rule here visually cut the conversation
+   off mid-thought. */
+.chat-page__composer {
+  flex-shrink: 0;
+  padding: 0 var(--space-4) var(--space-3);
+  background: linear-gradient(to top, var(--bg) 62%, transparent);
+}

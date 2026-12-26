@@ -1,0 +1,208 @@
+.workspace {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace__toggle {
+  display: flex;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+.workspace__toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  min-height: 44px;
+  justify-content: center;
+  border-bottom: 2px solid transparent;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.workspace__toggle-btn:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.workspace__toggle-btn.is-active {
+  color: var(--text-strong);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Document bar ─────────────────────────────────────────────────────────
+   Which documents every mode is acting on, plus the panel layout. Shared by
+   all five modes, so it sits above them rather than inside each one. */
+.workspace__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.workspace__docs {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--muted);
+  overflow: hidden;
+}
+
+.workspace__docs strong {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.workspace__docs-names {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace__docs svg { flex: none; color: var(--muted); }
+.workspace__docs-names { color: var(--text); font-size: var(--text-sm); }
+
+.workspace__layout {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+  padding: 2px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.workspace__layout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.workspace__layout-btn:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.workspace__layout-btn.is-active {
+  background: var(--surface-3);
+  color: var(--text-strong);
+}
+
+.workspace__layout-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Panels ─────────────────────────────────────────────────────────────── */
+.workspace__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Split the row instead of stacking, so the content and the document page are
+   both readable at once. */
+.workspace__body.is-split {
+  flex-direction: row;
+  gap: var(--space-3);
+}
+
+.workspace__content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.workspace__content[hidden] { display: none; }
+
+.workspace__source {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+}
+
+/* In the split, the content pane already supplies the gap on the left. */
+.workspace__body.is-split .workspace__source { padding-left: 0; }
+
+.workspace__source-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  flex-shrink: 0;
+}
+
+.workspace__source-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  /* Two half-width panes on a phone leaves neither readable — stack them. */
+  .workspace__body.is-split { flex-direction: column; }
+  .workspace__body.is-split .workspace__source { padding-left: var(--space-3); }
+
+}
+
+@media (max-width: 640px) {
+  .workspace__toggle { padding: 0 4px; gap: 0; }
+  .workspace__toggle-btn {
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    padding: 5px 2px;
+    font-size: var(--text-xs);
+  }
+  .workspace__bar { flex-wrap: wrap; padding: 4px 10px; gap: 2px; }
+  .workspace__bar > .btn { padding-inline: 8px; min-height: 44px; }
+  .workspace__layout { margin-left: auto; }
+  .workspace__layout-btn { width: 44px; height: 44px; }
+  .workspace__docs { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 355px) {
+  .workspace__bar > .btn--secondary svg { display: none; }
+  .workspace__bar > .btn { padding-inline: 4px; }
+}
+@media (max-height: 480px) {
+  .workspace__toggle-btn { flex-direction: row; }
+  .workspace__toggle-btn svg { display: none; }
+  .workspace__body.is-split { flex-direction: row; }
+  .workspace__bar { padding-block: 2px; }
+  .workspace__docs { display: none; }
+  .workspace__layout { margin-left: auto; }
+}

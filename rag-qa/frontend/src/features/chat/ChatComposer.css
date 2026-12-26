@@ -1,0 +1,88 @@
+.composer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.composer:focus-within {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.composer.is-disabled { opacity: 0.65; }
+
+.composer__input {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: var(--text-md);
+  line-height: var(--leading-normal);
+  padding: 8px 0;
+  min-height: 44px;
+  max-height: 120px;
+  color: var(--text);
+}
+
+.composer__input::placeholder { color: var(--muted); }
+
+/* Focus is shown on the container, so the inner textarea must not draw its own
+   ring inside it. */
+.composer__input:focus-visible { box-shadow: none; }
+
+.composer__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: opacity var(--transition), transform var(--transition-fast), background var(--transition);
+}
+
+.composer__action:hover:not(:disabled) { background: var(--accent-hover); }
+.composer__action:active:not(:disabled) { transform: scale(0.94); }
+
+.composer__action:disabled {
+  color: var(--muted); background: var(--surface-3);
+  cursor: default;
+}
+
+.composer__action.is-stop {
+  background: var(--surface-3);
+  color: var(--text);
+}
+.composer__action.is-stop:hover { background: var(--danger-soft); color: var(--danger); }
+
+.composer__hint {
+  font-size: var(--text-xs);
+  color: var(--muted-dim);
+  text-align: center;
+  min-height: 1.2em;
+}
+
+.composer__intent {
+  color: var(--info);
+  font-weight: 500;
+}
+
+@media (max-width: 640px), (max-height: 480px) {
+  /* The keyboard shortcut hint is meaningless on touch and costs a line. */
+  .composer__hint { display: none; }
+}

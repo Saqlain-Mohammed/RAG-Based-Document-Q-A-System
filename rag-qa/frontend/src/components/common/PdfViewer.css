@@ -1,0 +1,87 @@
+.pdf-viewer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.pdf-viewer__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  background: var(--rail);
+}
+
+.pdf-viewer__spacer { flex: 1; }
+
+.pdf-viewer__page-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.pdf-viewer__page-input {
+  width: 32px;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: var(--text-xs);
+  padding: 2px 4px;
+}
+
+.pdf-viewer__zoom {
+  font-size: var(--text-xs);
+  color: var(--muted);
+  min-width: 38px;
+  text-align: center;
+}
+
+.pdf-viewer__open-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.pdf-viewer__open-link:hover { background: var(--surface-2); color: var(--text); }
+
+.pdf-viewer__canvas-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  padding: var(--space-3);
+  background: var(--rail);
+}
+
+.pdf-viewer__canvas {
+  box-shadow: var(--shadow-md);
+  height: fit-content;
+  margin-inline: auto;
+  flex: none;
+}
+.pdf-viewer { container-type: inline-size; }
+.pdf-viewer__toolbar { overflow-x: auto; }
+@container (max-width: 390px) {
+  .pdf-viewer__toolbar { gap: 0; padding: 2px; }
+  .pdf-viewer__zoom { display: none; }
+  .pdf-viewer__canvas-scroll { padding: var(--space-1); }
+  .pdf-viewer__open-link { flex: none; width: 40px; height: 44px; }
+}
+@container (max-width: 280px) {
+  .pdf-viewer__toolbar { flex-wrap: wrap; }
+}

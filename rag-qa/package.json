@@ -1,0 +1,31 @@
+{
+  "name": "rag-document-qa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Upload PDFs and ask questions, with answers grounded in and traceable to the source document. Runs fully offline with a local model, or online through a free API tier.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "postinstall": "node scripts/setup.mjs",
+    "setup": "node scripts/setup.mjs",
+    "setup:offline": "node scripts/setup.mjs --offline",
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/start.mjs",
+    "build": "npm --prefix frontend run build",
+    "doctor": "node scripts/doctor.mjs",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "lint": "npm --prefix frontend run lint"
+  },
+  "keywords": [
+    "rag",
+    "pdf",
+    "document-qa",
+    "ollama",
+    "offline-ai",
+    "fastapi",
+    "react"
+  ],
+  "license": "MIT"
+}
